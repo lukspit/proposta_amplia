@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Synapse × Amplia — SDR com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-dark: #0A0E1A;
+    --bg-dark-elev: #131829;
+    --bg-light: #FAFAF8;
+    --bg-white: #FFFFFF;
+    --accent: #1E5FFF;
+    --accent-2: #00D9FF;
+    --accent-soft: rgba(30, 95, 255, 0.08);
+    --text-dark: #0F1419;
+    --text-mid: #3D4452;
+    --text-light: #F5F7FB;
+    --text-muted: #7A8294;
+    --border: #E5E7EC;
+    --border-dark: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    background: var(--bg-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: var(--bg-dark);
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(0, 217, 255, 0.12) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(30, 95, 255, 0.10) 0%, transparent 50%);
+    color: var(--text-light);
+    padding: 80px 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero-header img {
+    height: 64px;
+    width: auto;
+  }
+
+  .meta-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 28px;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeInUp 0.7s ease 0.1s forwards;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    letter-spacing: -0.03em;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.25s forwards;
+  }
+
+  .hero h1 .em {
+    color: var(--accent-2);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    color: rgba(245, 247, 251, 0.72);
+    line-height: 1.6;
+    max-width: 540px;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 0.45s forwards;
+  }
+
+  .hero-visual {
+    opacity: 0;
+    animation: fadeIn 1s ease 0.6s forwards;
+  }
+
+  .flow-svg {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulseFlow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .flow-node { animation: pulseFlow 2.4s ease-in-out infinite; }
+  .flow-node-1 { animation-delay: 0s; }
+  .flow-node-2 { animation-delay: 0.8s; }
+  .flow-node-3 { animation-delay: 1.6s; }
+
+  /* === SECTIONS === */
+  section {
+    padding: 100px 0;
+    position: relative;
+  }
+
+  .section-light { background: var(--bg-light); }
+  .section-white { background: var(--bg-white); }
+  .section-dark {
+    background: var(--bg-dark);
+    color: var(--text-light);
+  }
+  .section-accent {
+    background: var(--accent);
+    color: var(--text-light);
+  }
+
+  .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .section-dark .eyebrow { color: var(--accent-2); }
+  .section-accent .eyebrow { color: rgba(255,255,255,0.7); }
+
+  h2 {
+    font-size: 38px;
+    margin-bottom: 28px;
+    max-width: 720px;
+  }
+
+  h2 .em { color: var(--accent); font-style: normal; }
+  .section-dark h2 .em { color: var(--accent-2); }
+
+  h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  p { margin-bottom: 20px; }
+  p:last-child { margin-bottom: 0; }
+
+  .lead {
+    font-size: 19px;
+    color: var(--text-mid);
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  .section-dark .lead { color: rgba(245, 247, 251, 0.75); }
+
+  /* === DIAGNOSTICO === */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .pain-card {
+    background: var(--bg-white);
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .pain-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 32px;
+    width: 3px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .pain-card h4 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+  }
+
+  .pain-card p {
+    font-size: 16px;
+    color: var(--text-mid);
+    margin: 0;
+  }
+
+  /* === TRANSFORMACAO === */
+  .transform-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 50px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .transform-col {
+    padding: 36px;
+  }
+
+  .transform-col + .transform-col {
+    border-top: 1px solid var(--border);
+  }
+
+  .transform-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .transform-before .transform-label { color: var(--text-muted); }
+  .transform-after .transform-label { color: var(--accent); }
+
+  .transform-after { background: var(--accent-soft); }
+
+  .transform-col ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .transform-col li {
+    padding: 10px 0;
+    color: var(--text-mid);
+    font-size: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .transform-col li svg { flex-shrink: 0; margin-top: 5px; }
+
+  /* === ESCOPO === */
+  .deliverable-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .deliverable {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .deliverable:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .deliverable-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .deliverable h4 {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+
+  .deliverable p {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .deliverable-meta {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--bg-white);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .deliverable-meta strong { color: var(--text-mid); font-weight: 600; }
+
+  /* === TIMELINE === */
+  .timeline {
+    margin-top: 50px;
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent) 0%, rgba(30, 95, 255, 0.15) 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 36px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg-white), 0 0 0 5px var(--accent);
+  }
+
+  .timeline-week {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .timeline-item h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p {
+    color: var(--text-mid);
+    font-size: 16px;
+    margin: 0;
+  }
+
+  /* === CREDIBILIDADE / DARK === */
+  .cred-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 50px;
+  }
+
+  .cred-card {
+    background: var(--bg-dark-elev);
+    border: 1px solid var(--border-dark);
+    padding: 32px;
+    border-radius: 12px;
+  }
+
+  .cred-card .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--accent-2);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .cred-card h4 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--text-light);
+  }
+
+  .cred-card p {
+    color: rgba(245, 247, 251, 0.65);
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .quote-block {
+    margin-top: 50px;
+    padding: 36px;
+    border-left: 3px solid var(--accent-2);
+    background: rgba(0, 217, 255, 0.04);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .quote-block p {
+    font-size: 18px;
+    color: rgba(245, 247, 251, 0.85);
+    font-style: italic;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .quote-author {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* === INVESTIMENTO === */
+  .invest-wrap {
+    margin-top: 50px;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .invest-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .invest-row:last-child { border-bottom: none; }
+
+  .invest-row.featured {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #131A2E 100%);
+    color: var(--text-light);
+  }
+
+  .invest-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .invest-row.featured .invest-label { color: var(--accent-2); }
+
+  .invest-row h4 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .invest-row p {
+    font-size: 15px;
+    color: var(--text-mid);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .invest-row.featured p { color: rgba(245, 247, 251, 0.7); }
+
+  .invest-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-dark);
+    white-space: nowrap;
+  }
+
+  .invest-row.featured .invest-price { color: var(--accent-2); }
+
+  .invest-price small {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0;
+  }
+
+  .invest-row.featured .invest-price small { color: rgba(245, 247, 251, 0.6); }
+
+  .invest-anchor {
+    margin-top: 28px;
+    padding: 24px 28px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
+
+  .invest-anchor strong { color: var(--accent); font-weight: 600; }
+
+  /* === GARANTIA === */
+  .guarantee {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 36px;
+    margin-top: 36px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .guarantee-icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .guarantee h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .guarantee p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* === CTA FINAL === */
+  .cta-final {
+    background: var(--bg-dark);
+    background-image:
+      radial-gradient(circle at 50% 100%, rgba(30, 95, 255, 0.25) 0%, transparent 60%);
+    color: var(--text-light);
+    padding: 120px 0;
+    text-align: center;
+  }
+
+  .cta-final h2 {
+    font-size: 42px;
+    margin: 0 auto 24px;
+    max-width: 700px;
+    color: var(--text-light);
+  }
+
+  .cta-final .lead {
+    margin: 0 auto 40px;
+    color: rgba(245, 247, 251, 0.7);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--accent);
+    color: var(--text-light);
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 20px 36px;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: 0 10px 40px rgba(30, 95, 255, 0.35);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    background: #2D6FFF;
+    box-shadow: 0 14px 50px rgba(30, 95, 255, 0.5);
+  }
+
+  .cta-foot {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .cta-foot a {
+    color: var(--accent-2);
+    text-decoration: none;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--bg-dark);
+    color: var(--text-muted);
+    padding: 40px 0;
+    border-top: 1px solid var(--border-dark);
+    text-align: center;
+    font-size: 13px;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  /* === REVEAL === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* === DESKTOP === */
+  @media (min-width: 768px) {
+    .container { padding: 0 32px; }
+
+    .hero { padding: 100px 0 140px; }
+
+    .hero-grid {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 80px;
+    }
+
+    .hero h1 { font-size: 64px; }
+
+    section { padding: 130px 0; }
+
+    h2 { font-size: 48px; }
+
+    .pain-grid { grid-template-columns: 1fr 1fr; }
+
+    .transform-row { grid-template-columns: 1fr 1fr; }
+    .transform-col + .transform-col {
+      border-top: none;
+      border-left: 1px solid var(--border);
+    }
+
+    .deliverable-list { gap: 18px; }
+
+    .cred-grid { grid-template-columns: 1fr 1fr 1fr; }
+
+    .invest-row {
+      grid-template-columns: 1fr auto;
+      padding: 36px 40px;
+    }
+
+    .cta-final h2 { font-size: 56px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero h1 { font-size: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-header">
+      <img src="logo.png" alt="Synapse">
+      <span class="meta-label">Proposta · Synapse × Amplia</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">Para Caetano · Amplia</span>
+        <h1>Você só devia entrar em <span class="em">reunião com lead já qualificado</span>.</h1>
+        <p class="hero-sub">Um SDR com IA assume desde o primeiro "oi" no WhatsApp até a reunião marcada na sua agenda. Você entra no jogo onde sua mão é boa: fechando.</p>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="flow-svg" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D9FF" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#1E5FFF" stop-opacity="0.4"/>
+            </linearGradient>
+            <radialGradient id="nodeGrad1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#00D9FF"/>
+              <stop offset="100%" stop-color="#1E5FFF"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Lines -->
+          <path d="M 60 60 Q 190 100, 190 160" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+          <path d="M 320 60 Q 190 100, 190 160" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+          <path d="M 190 160 L 190 260" stroke="url(#lineGrad)" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+
+          <!-- Top nodes (leads) -->
+          <g class="flow-node flow-node-1">
+            <circle cx="60" cy="60" r="22" fill="url(#nodeGrad1)" opacity="0.85"/>
+            <text x="60" y="65" text-anchor="middle" fill="#0A0E1A" font-family="Space Grotesk" font-size="11" font-weight="700">Lead</text>
+          </g>
+          <g class="flow-node flow-node-1">
+            <circle cx="320" cy="60" r="22" fill="url(#nodeGrad1)" opacity="0.85"/>
+            <text x="320" y="65" text-anchor="middle" fill="#0A0E1A" font-family="Space Grotesk" font-size="11" font-weight="700">Lead</text>
+          </g>
+
+          <!-- Center node (IA) -->
+          <g class="flow-node flow-node-2">
+            <circle cx="190" cy="160" r="42" fill="url(#nodeGrad1)"/>
+            <circle cx="190" cy="160" r="56" fill="none" stroke="#00D9FF" stroke-width="1" opacity="0.3"/>
+            <circle cx="190" cy="160" r="68" fill="none" stroke="#00D9FF" stroke-width="1" opacity="0.15"/>
+            <text x="190" y="158" text-anchor="middle" fill="#0A0E1A" font-family="Space Grotesk" font-size="12" font-weight="700">IA</text>
+            <text x="190" y="172" text-anchor="middle" fill="#0A0E1A" font-family="Space Grotesk" font-size="9" font-weight="600">Synapse</text>
+          </g>
+
+          <!-- Bottom node (reuniao) -->
+          <g class="flow-node flow-node-3">
+            <rect x="140" y="246" width="100" height="42" rx="10" fill="url(#nodeGrad1)" opacity="0.9"/>
+            <text x="190" y="265" text-anchor="middle" fill="#0A0E1A" font-family="Space Grotesk" font-size="10" font-weight="700">REUNIÃO</text>
+            <text x="190" y="278" text-anchor="middle" fill="#0A0E1A" font-family="Space Grotesk" font-size="9" font-weight="600">na agenda</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== DIAGNÓSTICO ========== -->
+<section class="section-light">
+  <div class="container">
+    <span class="eyebrow reveal">Diagnóstico</span>
+    <h2 class="reveal">O gargalo da Amplia hoje <span class="em">não é tráfego</span>. É o que acontece entre o lead chegar e a reunião acontecer.</h2>
+    <p class="lead reveal reveal-delay-1">Você descongelou a operação, vai voltar a rodar criativo, vai investir R$1.500+ por mês no Meta. Isso vai trazer volume. Mas o caminho entre "lead entrou" e "cliente fechou" hoje passa por um quadro de cortiça, três horários por dia e o seu coração acelerado às 4 da tarde.</p>
+
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <h4>Lead chega e perde temperatura</h4>
+        <p>Mensagem entrando às 22h, no domingo, no meio de outra call. Sem alguém respondendo em minutos, o lead esfria — e quando volta a falar, já está vendo concorrente.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-1">
+        <h4>Qualificação no manual cansa</h4>
+        <p>Mesma pergunta, todo lead. "Qual seu segmento, qual seu ticket, qual seu volume." Você faz isso por hora. É a parte do trabalho que a tecnologia já faz sozinha desde 2024.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <h4>Você entra nervoso na call de fechamento</h4>
+        <p>Coração batendo às 4h porque está fazendo qualificação + reunião + fechamento no mesmo encontro. Se entrasse só pra fechar — com o lead já qualificado, ciente do que vocês fazem, esperando — a call vira outra coisa.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <h4>O quadro funciona — até parar de funcionar</h4>
+        <p>Sete dias na lousa é genial em volume baixo. Mas você quer atender muito mais demanda. Volume sobe, papel não escala. E os dados de cada lead que passou por ali já se perderam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRANSFORMAÇÃO ========== -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow reveal">O que muda</span>
+    <h2 class="reveal">A operação que você descreveu — <span class="em">rodando sozinha</span>.</h2>
+    <p class="lead reveal reveal-delay-1">Você abre o dashboard às 9h. Vê os leads que entraram desde ontem, classificados. Vê as reuniões já marcadas na sua agenda. Entra na primeira call sabendo o segmento, o ticket e a real intenção do lead. Fecha.</p>
+
+    <div class="transform-row reveal">
+      <div class="transform-col transform-before">
+        <div class="transform-label">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.5"/></svg>
+          Hoje
+        </div>
+        <ul>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#7A8294" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Lead chega no WhatsApp e espera resposta humana
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#7A8294" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Você faz qualificação na chamada, no improviso
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#7A8294" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Agenda no quadro, leads sem registro estruturado
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="#7A8294" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Você é o único ponto que vê o funil inteiro
+          </li>
+        </ul>
+      </div>
+      <div class="transform-col transform-after">
+        <div class="transform-label">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" fill="#1E5FFF"/></svg>
+          Depois da Fase 1
+        </div>
+        <ul>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L7 12L13 4" stroke="#1E5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            IA responde em segundos, 24/7, com tom da Amplia
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L7 12L13 4" stroke="#1E5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Lead chega na sua call já classificado e contextualizado
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L7 12L13 4" stroke="#1E5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reuniões marcadas direto no calendário, sem fricção
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8L7 12L13 4" stroke="#1E5FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Dashboard com tudo: leads, status, conversão, agenda
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESCOPO ========== -->
+<section class="section-light">
+  <div class="container">
+    <span class="eyebrow reveal">Escopo · Fase 1</span>
+    <h2 class="reveal">O que entra <span class="em">nesse contrato</span>.</h2>
+    <p class="lead reveal reveal-delay-1">A Fase 1 resolve o gargalo mais doloroso primeiro: a qualificação. Os outros pedidos da call — relatórios automatizados pros clientes da Amplia, integração com criativos, automação de Meta API — ficam estruturalmente preparados desde o setup, prontos pra entrar nas próximas fases sem reescrever nada.</p>
+
+    <div class="deliverable-list">
+      <div class="deliverable reveal">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h4>SDR com IA no WhatsApp</h4>
+          <p>Agente conectado ao número de entrada da Amplia. Recebe o lead, abre conversa em segundos, conduz a qualificação com as perguntas que você usa hoje (segmento, ticket, momento da empresa, intenção). Tom calibrado pra soar como o time, não como bot.</p>
+        </div>
+      </div>
+
+      <div class="deliverable reveal reveal-delay-1">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h4>Classificação e roteamento</h4>
+          <p>Cada lead é avaliado pelos critérios que vocês definirem (fit, ticket potencial, urgência). Qualificado vai pra agenda. Desqualificado é tratado com respeito e arquivado pra possível retomada. Você não perde tempo com quem não fecha — nem queima quem talvez feche depois.</p>
+        </div>
+      </div>
+
+      <div class="deliverable reveal reveal-delay-2">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h4>Agendamento automático no calendário</h4>
+          <p>Lead qualificado escolhe horário disponível direto na sua agenda (Google Calendar ou similar). Confirmação automática, lembrete antes da call, no-show tratado por follow-up automatizado. Zero ping-pong de "qual horário pra você?".</p>
+        </div>
+      </div>
+
+      <div class="deliverable reveal reveal-delay-3">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 14l4-4 4 4 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h4>Dashboard visual da operação</h4>
+          <p>Interface web limpa pra você abrir todo dia: leads do dia, da semana, do mês. Status de cada um (em conversa, qualificado, agendado, fechado, perdido). Conversões por etapa. Reuniões da sua agenda. Origem de cada lead. Tudo num lugar só.</p>
+        </div>
+      </div>
+
+      <div class="deliverable reveal">
+        <div class="deliverable-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h4>Estrutura preparada pras próximas fases</h4>
+          <p>Toda conversa, todo lead, toda métrica fica armazenada com schema pensado pro que vem depois: relatórios automáticos pros clientes da Amplia, integração com a Meta API pra puxar criativos, automação de subida de campanha. Quando você quiser ligar a Fase 2, é plug, não rebuild.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="deliverable-meta reveal">
+      <strong>O que NÃO entra nessa fase (pra evitar mal-entendido):</strong> relatórios automáticos pros clientes finais, integração com criativos do Meta, prospecção ativa de novos leads (outbound). Tudo isso fica no roadmap, com a base já preparada.
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESSO ========== -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow reveal">Como vai funcionar</span>
+    <h2 class="reveal">Duas semanas de build. <span class="em">Operação no ar na terceira.</span></h2>
+    <p class="lead reveal reveal-delay-1">Sem cronograma de seis meses com entrega no fim. Você começa a ver o sistema rodando antes do meio do mês.</p>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Semana 1 · Imersão e estrutura</div>
+        <h4>Eu entro na sua operação como se fosse parte dela.</h4>
+        <p>Mapeio como os leads chegam hoje, quais perguntas você faz na qualificação, quais critérios separam um lead que fecha de um que não fecha, como sua agenda funciona, o tom que vocês usam no WhatsApp. Monto o esqueleto técnico — IA, integrações, dashboard.</p>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Semana 2 · Build, validação e estresse</div>
+        <h4>Construo tudo e quebro de propósito pra garantir que não quebra com você.</h4>
+        <p>Conexões prontas. IA treinada com as suas perguntas e o seu tom. Dashboard rodando. Faço testes de estresse simulando leads reais — leads bons, leads ruins, leads confusos, leads fora do horário. Ajusto até cada cenário passar.</p>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Semana 3 em diante · No ar</div>
+        <h4>Sistema rodando. Eu fico junto.</h4>
+        <p>A mensalidade não é pra te abandonar com um sistema na mão. É pra eu ficar imerso na operação: monitorando, calibrando o tom da IA conforme leads reais aparecem, ajustando o dashboard pelo que você pede, evoluindo o sistema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CREDIBILIDADE ========== -->
+<section class="section-dark">
+  <div class="container">
+    <span class="eyebrow reveal">Por que eu</span>
+    <h2 class="reveal">Eu construí isso <span class="em">pra mim</span> antes de construir pra você.</h2>
+    <p class="lead reveal reveal-delay-1">Eu rodo tráfego. Eu também já tive lead chegando às 23h sem saber se respondia ou ia dormir. Eu também já entrei em call de fechamento ainda fazendo qualificação no improviso. Eu não estou vendendo uma teoria — estou trazendo o sistema que eu queria ter, e que já está rodando em produção em outro nicho.</p>
+
+    <div class="cred-grid">
+      <div class="cred-card reveal">
+        <div class="num">SDR já no ar</div>
+        <h4>Qualificação de pós-graduação</h4>
+        <p>Tenho um agente rodando há meses qualificando leads de uma pós-graduação. Lead chega via tráfego pago, IA conduz a conversa, passa qualificado direto pro closer no WhatsApp. Mesma arquitetura que vai pra Amplia, adaptada ao seu nicho.</p>
+      </div>
+
+      <div class="cred-card reveal reveal-delay-1">
+        <div class="num">UX obsessivo</div>
+        <h4>O dashboard que você abre todo dia</h4>
+        <p>Sou viciado em experiência de usuário. O dashboard da Amplia não vai parecer ferramenta corporativa enterrada em menu — vai parecer um produto bem feito. Você vai querer abrir pra olhar, não porque precisa.</p>
+      </div>
+
+      <div class="cred-card reveal reveal-delay-2">
+        <div class="num">Imersão real</div>
+        <h4>Eu sou o time de implementação inteiro</h4>
+        <p>Não tem freelancer no meio. Quem você fala é quem constrói, quem ajusta, quem ouve quando você descobre uma coisa nova sobre seus leads. Eu fico dentro da operação da Amplia até o sistema estar rodando do jeito que você espera.</p>
+      </div>
+    </div>
+
+    <div class="quote-block reveal">
+      <p>"Minha intenção é automatizar tudo que dá pra automatizar. A única coisa que tá me limitando é ticket — eu preciso de dinheiro primeiro."</p>
+      <div class="quote-author">Caetano · call de 29 de abril</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INVESTIMENTO ========== -->
+<section class="section-light">
+  <div class="container">
+    <span class="eyebrow reveal">Investimento</span>
+    <h2 class="reveal">Três peças, <span class="em">desenhadas pra caber agora.</span></h2>
+    <p class="lead reveal reveal-delay-1">Caetano, você foi direto: precisa de dinheiro primeiro. Eu desenhei um modelo onde o teu investimento inicial é baixo, o mensal cabe num lead novo qualquer, e a maior parte do meu retorno só existe se o sistema realmente trouxer cliente pra você. Pele no jogo.</p>
+
+    <div class="invest-wrap reveal">
+      <div class="invest-row">
+        <div>
+          <div class="invest-label">Setup · pagamento único</div>
+          <h4>Implementação da Fase 1</h4>
+          <p>Imersão, build, integrações, testes, dashboard, IA treinada e sistema entregue rodando. Pago na assinatura — destrava as duas semanas de execução.</p>
+        </div>
+        <div class="invest-price">R$ 1.500<small> · à vista</small></div>
+      </div>
+
+      <div class="invest-row">
+        <div>
+          <div class="invest-label">Mensalidade · acompanhamento</div>
+          <h4>Operação rodando + evolução contínua</h4>
+          <p>Eu seguindo dentro da operação: calibrando a IA conforme leads reais aparecem, ajustando o dashboard pelo que você pede, suporte direto comigo. Começa só na terceira semana, quando o sistema está no ar.</p>
+        </div>
+        <div class="invest-price">R$ 650<small> /mês</small></div>
+      </div>
+
+      <div class="invest-row featured">
+        <div>
+          <div class="invest-label">Comissão · só ganho se você ganhar</div>
+          <h4>10% da primeira mensalidade de cada cliente fechado pelo sistema</h4>
+          <p>Lead qualificado pela IA → reunião marcada → cliente fechado pela Amplia. Recebo uma vez, na primeira mensalidade. Cliente recorrente continua rendendo pra vocês todos os meses seguintes, sem comissão.</p>
+        </div>
+        <div class="invest-price">10%<small> · 1ª mensalidade</small></div>
+      </div>
+    </div>
+
+    <div class="invest-anchor reveal">
+      Pra calibrar: o ticket médio da Amplia é <strong>R$ 2.500</strong>. Se o sistema fechar 1 cliente novo no primeiro mês, o retorno cobre setup + mensalidade + comissão e ainda sobra. Se fechar zero, você pagou R$ 2.150 pra ter sua operação inteira de qualificação automatizada e um dashboard rodando. Eu só lucro de verdade quando você lucra de verdade.
+    </div>
+  </div>
+</section>
+
+<!-- ========== GARANTIA ========== -->
+<section class="section-white">
+  <div class="container">
+    <span class="eyebrow reveal">Como o risco fica do meu lado</span>
+    <h2 class="reveal">Eu não te entrego um sistema e <span class="em">sumo</span>.</h2>
+
+    <div class="guarantee reveal">
+      <div class="guarantee-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>Acompanhamento ativo nas duas primeiras semanas no ar.</h3>
+        <p>A mensalidade começa só depois que o sistema entrega o primeiro lead qualificado de verdade. Se algo no comportamento da IA não está soando como Amplia, eu ajusto — sem cobrança extra, sem ticket de suporte. Você liga, eu entro. As primeiras semanas são pra deixar o sistema com o tom certo do time de vocês.</p>
+      </div>
+    </div>
+
+    <div class="guarantee reveal reveal-delay-1">
+      <div class="guarantee-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 3v5h-5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21v-5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3>Cancela quando quiser, sem multa.</h3>
+        <p>A mensalidade é mês a mês. Se em algum momento você sentir que não está fazendo sentido, é só me avisar. O sistema é seu — credenciais, base de dados, dashboard. Você não fica refém de mim, e eu não fico bonito por contrato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA FINAL ========== -->
+<section class="cta-final">
+  <div class="container">
+    <h2 class="reveal">Próxima reunião sua já <span style="color: var(--accent-2);">pré-qualificada</span>?</h2>
+    <p class="lead reveal reveal-delay-1">Me chama no WhatsApp e a gente alinha o início. Se confirmar até o fim da semana, começo na segunda — duas semanas depois, você abre o dashboard com os primeiros leads da Amplia rodando dentro.</p>
+
+    <a href="https://wa.me/5549999670836?text=Caetano%20da%20Amplia%20falando%20%E2%80%94%20vi%20a%20proposta%20da%20Synapse%20pro%20SDR%20com%20IA%20e%20quero%20avan%C3%A7ar.%20Bora%20alinhar%20os%20pr%C3%B3ximos%20passos%3F" class="btn reveal reveal-delay-2" target="_blank" rel="noopener">
+      Avançar com a Synapse
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <p class="cta-foot reveal reveal-delay-3">Ou me liga direto: <a href="https://wa.me/5549999670836" target="_blank" rel="noopener">+55 49 99967-0836</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">SYNAPSE × AMPLIA · PROPOSTA SDR COM IA · FASE 1</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('visible')),
+    { threshold: 0.15 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
